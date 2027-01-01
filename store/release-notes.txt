@@ -1,0 +1,1 @@
+First release for Pebble Round 2, Time 2 and 2 Duo. Includes a live settings preview, 12- and 24-hour time, optional battery bars and a layout that keeps the time visible during Timeline Quick View.

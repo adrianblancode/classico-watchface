@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Classico</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#141516;--muted:#616467;--paper:#f1f2f3;--line:#e5e6e8}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,500px);margin:auto;padding:16px 16px max(16px,env(safe-area-inset-bottom))}
+header,section,label,footer{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:25px;letter-spacing:-.9px;margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;font-size:15px;font-weight:600;min-height:44px}
+button:disabled,fieldset:disabled{opacity:.55}
+#reset{color:var(--muted);padding:0 4px}
+.stage{display:grid;place-items:center;padding:8px 0 10px}
+canvas{display:block;width:auto;height:clamp(150px,25vh,234px);border-radius:50%;outline:1px solid #000;box-shadow:0 3px 6px #0002}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+section{background:white;border-radius:16px;flex-direction:column;padding:0 16px;margin:12px 0}
+label{min-height:49px;gap:6px;width:100%;font-weight:500;cursor:pointer}
+label:not([hidden])~label{border-top:1px solid var(--line)}
+select{min-height:44px;max-width:62%;border:none;background:white;text-align:right;text-align-last:right;color:var(--muted);font-size:16px}
+input{appearance:none;-webkit-appearance:none;width:45px;height:27px;border-radius:14px;background:#d3d5d7;margin:0;padding:3px;cursor:pointer}
+input:after{content:"";display:block;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002}
+input:checked{background:var(--ink)}
+input:checked:after{transform:translateX(18px)}
+section:first-child{margin-top:4px}
+#colors{gap:8px}
+#scheme{field-sizing:content;max-width:56%;padding:0}
+@media(max-width:365px){#colors #sample{display:none}#scheme{max-width:70%}}
+#sample{display:flex;margin-left:auto}
+#sample i{height:14px;width:14px;border:1px solid #0002;border-radius:50%}
+#sample i+i{margin-left:-3px}
+main.editing #sample{display:none}
+#editor{width:100%;border-top:1px solid var(--line);padding:12px 0}
+#parts,#selection,#swatches{max-width:clamp(280px,35vh,352px);margin-inline:auto}
+#parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#parts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:62px;padding:5px 0;font-size:13px;border-radius:8px;color:var(--muted)}
+#parts button:before{content:"";width:28px;height:28px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #0003}
+#parts button[aria-pressed=true]{color:var(--ink)}
+#parts button[aria-pressed=true]:before{box-shadow:inset 0 0 0 1px #0003,0 0 0 2px white,0 0 0 4px var(--ink)}
+#swatches{display:grid;grid-template-columns:repeat(8,1fr)}
+#swatches button{min-height:0;padding:0;aspect-ratio:1;position:relative}
+#swatches button:before{content:"";position:absolute;inset:2px;border-radius:6px;background:var(--swatch);box-shadow:inset 0 0 0 1px #0001}
+#swatches button[aria-pressed=true]:after{content:"";display:block;position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px white}
+#selection{margin-block:10px 6px;padding:10px 2px 0;border-top:1px solid var(--line);font-size:13px;font-weight:500;display:flex;gap:6px;justify-content:space-between;color:var(--muted)}
+#hex{font-variant-numeric:tabular-nums}
+#contrast{margin:6px 0 0;font-size:14px;line-height:1.35}
+@media(max-width:699px){main.editing .stage{height:clamp(128px,22vh,200px)}main.editing canvas{height:clamp(110px,calc(22vh - 18px),182px)}}
+[hidden]{display:none}
+footer{position:sticky;bottom:0;background:var(--paper);padding:4px 0 8px;gap:10px}
+#save{background:var(--ink);color:white;border-radius:14px;min-height:50px;width:100%;font-size:17px}
+#status{font-size:14px;text-align:center;color:var(--muted);margin:8px 0}
+#status:empty{display:none}
+@media(min-width:700px){main{width:min(92%,810px);display:grid;grid-template-columns:1fr 1.25fr;column-gap:32px;padding-top:5vh}header{grid-column:span 2}.stage{align-self:start;position:sticky;top:24px;padding-top:48px}canvas{height:260px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Classico</h1><button id="reset" type="button" disabled>Reset defaults</button></header>
+<div class="stage"><canvas id="face" width="260" height="260" aria-label="Sample watchface at 08:42"></canvas></div>
+<form>
+<fieldset disabled>
+<section aria-label="Appearance">
+  <label id="colors">Colors<span id="sample" aria-hidden="true"></span>
+    <select id="scheme">
+      <option value="Classic">Black &amp; white</option>
+      <option value="Marine">Navy blue</option>
+      <option value="Gold">Pale gold</option>
+      <option value="Jade">Mint green</option>
+      <option value="Terminal">Terminal green</option>
+      <option value="Rose">Rose pink</option>
+      <option value="Silver">Silver</option>
+      <option value="BlackGold">Black &amp; Gold</option>
+      <option>Custom</option>
+    </select>
+  </label>
+  <div id="editor" hidden>
+    <div id="parts" role="group" aria-label="Watch area"></div>
+    <div id="selection"><span id="partName"></span><span id="hex"></span></div>
+    <div id="swatches" role="group" aria-label="Pebble colors"></div>
+    <p id="contrast" role="status" hidden></p>
+  </div>
+  <label>Display size<select id="Large"><option value="0">Small</option><option value="3" selected>Medium</option><option value="2">Large</option><option value="1">XLarge</option></select></label>
+  <label>Logo<select id="Logo"><option value="0">Casio</option><option value="1">Pebble</option><option value="2">None</option></select></label>
+</section>
+<section aria-label="Visible details">
+  <label>Button labels<input id="HideButtons" type="checkbox" checked></label>
+  <label>Battery bars<input id="HideBattery" type="checkbox" checked></label>
+  <label>24H / AM / PM label<input id="HideIndicator" type="checkbox" checked></label>
+  <label>Water Resist (WR) Logo<input id="HideWR" type="checkbox" checked></label>
+</section>
+<section aria-label="Time">
+  <label>Time format<select id="Format"><option value="0">Follow watch</option><option value="1">12-hour</option><option value="2">24-hour</option></select></label>
+  <label>Leading zero<input id="HideLeadingZero" type="checkbox" checked></label>
+  <label>Unused digit segments<select id="Segments">
+    <option value="0">Off</option>
+    <option value="4">Faint</option>
+    <option value="6">Strong</option>
+  </select></label>
+</section>
+</fieldset>
+<p id="status" role="status">Connecting to Classico…</p>
+<footer><button id="save" type="submit" disabled>Save to watch</button></footer>
+</form>
+</main>
+<script>
+const layouts = CLASSICO_LAYOUTS;
+const byId = id => document.getElementById(id);
+const face = byId('face'), ctx = face.getContext('2d',{willReadFrequently:true});
+const form = document.querySelector('form'), fields = form.querySelector('fieldset');
+const statusText = byId('status'), save = byId('save'), reset = byId('reset');
+const art = new Image();
+let platform = 'gabbro';
+const controls = Array.from(fields.querySelectorAll('input,select:not(#scheme)'));
+
+// Six-bit Pebble RGB, ordered by the editable parts of the face.
+const areas = [
+  ['CaseColor', 'Bezel', 'Outer background'],
+  ['PrintColor', 'Labels', 'Logo, button labels and WR'],
+  ['TrimColor', 'Frame', 'LCD frame and divider lines'],
+  ['LcdColor', 'LCD', 'LCD background'],
+  ['DigitColor', 'Digits', 'Time, date and indicators']
+];
+const presets = {
+  Classic:   [ 0,63,63,63, 0],
+  Marine:    [ 1,63,31,63, 1],
+  Gold:      [ 0,62,56,62, 0],
+  Jade:      [ 0,63,29,13, 0],
+  Terminal:  [ 0,13, 9, 0,30],
+  Rose:      [58, 0,16,63,16],
+  Silver:    [42, 0,21,63, 0],
+  BlackGold: [ 0,61,56, 0,63]
+};
+const scheme = byId('scheme');
+let colors = presets.Classic.slice(), part = 0, custom = null;
+const rgb = n => [n >> 4, (n >> 2) & 3, n & 3].map(v => v * 85);
+const hex = n => '#' + rgb(n).map(v => v.toString(16).padStart(2,'0')).join('').toUpperCase();
+function luminance(n) {
+  const [r,g,b] = rgb(n).map(v => v ? ((v / 255 + .055) / 1.055) ** 2.4 : 0);
+  return .2126*r + .7152*g + .0722*b;
+}
+function contrast(a,b) {
+  const x = luminance(a), y = luminance(b);
+  return (Math.max(x,y)+.05) / (Math.min(x,y)+.05);
+}
+function pickButton(container, label, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', label);
+  button.onclick = action;
+  byId(container).appendChild(button);
+  return button;
+}
+const partButtons = areas.map(([,label,name], i) => {
+  const button = pickButton('parts', label + ' — ' + name, () => { part = i; updateEditor(); });
+  button.textContent = label;
+  byId('sample').appendChild(document.createElement('i'));
+  return button;
+});
+// Keep related shades together rather than sorting by their packed values.
+const swatches = [
+   0,16,20, 4, 5, 1,17,33,
+  21,32,36, 8, 9, 2,18,34,
+  37,48,52,24,10, 6,19,49,
+  41,53,56,12,13, 3,35,50,
+  42,57,40,25,14, 7,22,51,
+  38,54,60,28,30,11,23,55,
+  43,58,61,44,15,27,39,59,
+  63,62,45,29,46,31,47,26
+].map(n => {
+  const button = pickButton('swatches', hex(n), () => {
+    colors[part] = n;
+    custom = colors.slice();
+    changed();
+  });
+  button.style.setProperty('--swatch', hex(n));
+  button.title = hex(n);
+  return { button, n };
+});
+function updateEditor() {
+  const editing = scheme.value === 'Custom' && platform !== 'flint';
+  byId('editor').hidden = !editing;
+  document.querySelector('main').classList.toggle('editing', editing);
+  partButtons.forEach((button,i) => {
+    button.setAttribute('aria-pressed', i === part);
+    button.style.setProperty('--swatch', hex(colors[i]));
+    byId('sample').children[i].style.background = hex(colors[i]);
+  });
+  for (const {button,n} of swatches) button.setAttribute('aria-pressed', n === colors[part]);
+  byId('partName').textContent = areas[part][2];
+  byId('hex').textContent = hex(colors[part]);
+  const [base,print,,lcd,ink] = colors;
+  const warning = lcd === ink ? 'Choose different colors for LCD and Digits.' :
+    contrast(lcd,ink) < 3 ? 'Low contrast. The digits may be hard to read.' :
+    contrast(base,print) < 3 ? 'Low contrast. The logo and labels may be hard to read.' : '';
+  byId('contrast').textContent = warning;
+  byId('contrast').hidden = !warning;
+  save.disabled = fields.disabled || (editing && lcd === ink);
+}
+scheme.onchange = () => {
+  colors = (presets[scheme.value] || custom || colors).slice();
+  part = 0;
+};
+function loadColors(values) {
+  colors = areas.map(([key],i) => values[key] == null ? presets.Classic[i] : values[key]);
+  scheme.value = Object.keys(presets).find(name => presets[name].every((v,i) => v === colors[i])) || 'Custom';
+  custom = scheme.value === 'Custom' ? colors.slice() : null;
+  part = 0;
+  byId('colors').hidden = platform === 'flint';
+}
+
+function read() {
+  const values = {};
+  for (const control of controls) {
+    values[control.id] = control.type === 'checkbox' ? Number(!control.checked) : Number(control.value);
+  }
+  areas.forEach(([key],i) => { values[key] = colors[i]; });
+  return values;
+}
+function populate(values) {
+  // A saved Small choice is zero. Only default to Medium for a missing size.
+  values = Object.assign({ Large: 3 }, values);
+  for (const control of controls) {
+    if (control.type === 'checkbox') control.checked = !values[control.id];
+    else control.value = String(values[control.id] || 0);
+  }
+  loadColors(values);
+  byId('Large').parentNode.hidden = platform !== 'gabbro';
+  byId('Segments').parentNode.hidden = platform === 'flint';
+  preview();
+}
+
+// Use the original sprite intensities as palette indices. For the second
+// pass over dotted segments, a null white leaves the previous pixels intact.
+function ramp(black, white) {
+  const a = rgb(black), b = rgb(white);
+  return [0,1,2,3].map(i => a.map((v,k) => Math.round((v*(3-i)+b[k]*i)/255)*85));
+}
+let sheet;
+function blit(u,v,a,b,x,y,palette) {
+  const image = ctx.getImageData(x,y,a,b);
+  for (let j=0; j<b; j++) {
+    for (let i=0; i<a; i++) {
+      const px = palette[sheet[(v+j)*art.naturalWidth+u+i]];
+      if (!px) continue;
+      const pos = (j*a+i)*4;
+      image.data[pos]=px[0]; image.data[pos+1]=px[1]; image.data[pos+2]=px[2]; image.data[pos+3]=255;
+    }
+  }
+  ctx.putImageData(image,x,y);
+}
+
+function preview() {
+  updateEditor();
+  const twelve = byId('Format').value === '1';
+  byId('HideLeadingZero').parentNode.hidden = twelve;
+  if (!sheet) return;
+  const s = read(), small = platform === 'flint';
+  // Saved size IDs follow release order, independent of the dropdown order.
+  const size = ['gabbro', 'xlarge', 'large', 'medium'][s.Large];
+  const l = layouts[platform === 'gabbro' ? size : platform], w = l.width, h = l.height, cx = w / 2;
+  const xlarge = l === layouts.xlarge;
+  const right = w - l.left;
+  face.width = w; face.height = h;
+  face.style.borderRadius = platform === 'gabbro' ? '50%' : '5px';
+  ctx.imageSmoothingEnabled = false;
+  const [base,print,trim,lcd,ink] = small ? presets.Classic : colors;
+  const display = ramp(ink,lcd);
+  let palette = ramp(base,print);
+  function sprite(u,v,a,b,x,y) { blit(u,v,a,b,x,y,palette); }
+  ctx.fillStyle = hex(base); ctx.fillRect(0,0,w,h);
+  if (s.Logo !== 2) {
+    if (small) sprite(s.Logo*72,576,70,18,cx-35,0);
+    else if (s.Logo) sprite(60,290,100,24,cx-50,l.logoY-4);
+    else sprite(60,0,100,20,cx-50,l.logoY);
+  }
+  if (!s.HideButtons) {
+    sprite(21,28,40,7,l.ruleX,l.buttonsY);
+    sprite(175,28,24,7,w-l.ruleX-24,l.buttonsY);
+    sprite(158,45,41,7,w-l.ruleX-41,l.downY);
+  }
+  ctx.fillStyle = hex(trim);
+  if (!s.HideButtons || s.Logo !== 2) ctx.fillRect(l.ruleX,l.ruleY,w-2*l.ruleX,1);
+  if (!s.HideWR) {
+    sprite(40,54,142,22,cx-70,l.wrY);
+    const length = cx-l.ruleX-30;
+    ctx.fillRect(l.ruleX,l.wrY+2,length,1);
+    ctx.fillRect(cx+30,l.wrY+2,length,1);
+  } else if (!s.HideButtons) ctx.fillRect(l.ruleX,l.wrY+2,w-2*l.ruleX,1);
+  function panel(color,inset) {
+    const x = l.frameX+inset, y = l.frameY+inset, r = l.radius-inset;
+    ctx.fillStyle = color; ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x,y,w-2*x,h-2*y,r);
+    else ctx.rect(x,y,w-2*x,h-2*y);
+    ctx.fill();
+  }
+  panel(hex(trim),0);
+  panel(hex(base),l.stroke);
+  panel(hex(lcd),2*l.stroke);
+  ctx.fillStyle = hex(ink);
+  palette = display;
+  if (!s.HideBattery) {
+    let x = l.left;
+    for (let i=0;i<5;i++) {
+      const width = (i<3 ? 3 : 2) - Number(small);
+      ctx.fillRect(x,l.barsY,width,l.barsH); x += width + (small ? 1 : 2);
+    }
+  }
+  const leadingZero = !twelve && !s.HideLeadingZero;
+  face.setAttribute('aria-label', 'Sample watchface at ' + (leadingZero ? '08:42' : '8:42'));
+  if (!s.HideIndicator) {
+    if (small) sprite(180,twelve ? 518 : 508,19,8,l.left,l.indicatorBaseline-8);
+    else sprite(180,twelve ? 268 : 242,24,10,l.left,l.indicatorBaseline-10);
+  }
+  // Friday the 8th, 08:42, so the leading-zero setting is always visible in 24h mode.
+  if (small) {
+    sprite(84,543,34,14,right-62,l.dateBaseline-14);
+    sprite(0,508,10,14,right-22,l.dateBaseline-14);
+    sprite(112,508,10,14,right-10,l.dateBaseline-14);
+  } else {
+    sprite(120,264,48,21,right-88,l.dateBaseline-21);
+    sprite(0,212,14,21,right-31,l.dateBaseline-21);
+    sprite(160,212,14,21,right-14,l.dateBaseline-21);
+  }
+  function digit(d,x) {
+    const stride = xlarge ? 44 : l.digitW;
+    if (s.Segments && !small) {
+      const faint = display[s.Segments === 6 ? 1 : 2];
+      blit(l.inactiveX,l.inactiveY,l.digitW,l.digitH,x,l.digitY,[faint,null,null,null]);
+      palette = [display[0],null,null,null];
+    }
+    sprite((d%5)*stride,l.digitRow+(d>=5?l.digitH:0),l.digitW,l.digitH,x,l.digitY);
+  }
+  if (leadingZero) digit(0,l.left);
+  digit(8,l.second);
+  digit(4,w-l.second-l.digitW+(xlarge?1:0));
+  digit(2,right-l.digitW);
+  for (const y of [l.dotY,l.dotY+l.dotGap]) ctx.fillRect(Math.ceil(cx-l.dot/2),y,l.dot,l.dot);
+}
+art.onload = () => {
+  const source = document.createElement('canvas');
+  source.width = art.naturalWidth; source.height = art.naturalHeight;
+  const context = source.getContext('2d');
+  context.drawImage(art,0,0);
+  const pixels = context.getImageData(0,0,source.width,source.height).data;
+  sheet = new Uint8Array(source.width*source.height);
+  for (let i=0; i<sheet.length; i++) sheet[i] = Math.round(pixels[4*i]/85);
+  preview();
+};
+art.src = 'data:image/png;base64,CLASSICO_ART';
+
+function busy(value) { fields.disabled = reset.disabled = value; updateEditor(); }
+function changed() { statusText.textContent = ''; save.textContent = 'Save to watch'; preview(); }
+form.onchange = changed;
+reset.onclick = () => { populate({}); changed(); };
+async function message(payload) {
+  let timer;
+  try {
+    const reply = await Promise.race([
+      Pebble.sendMessage('pkjs',payload),
+      new Promise((_,reject) => {timer = setTimeout(() => reject(new Error('Watch unavailable. Try again.')),10000);})
+    ]);
+    if (!reply || reply.error) throw new Error(reply && reply.error || 'No response. Try again.');
+    return reply;
+  } finally { clearTimeout(timer); }
+}
+form.onsubmit = async event => {
+  event.preventDefault();
+  if (save.disabled) return;
+  busy(true); save.textContent = 'Saving…'; statusText.textContent = '';
+  try {
+    const reply = await message({type:'save',settings:read()});
+    if (!reply.saved) throw new Error('Try saving again.');
+    save.textContent = 'Saved to watch ✓';
+  } catch (e) {
+    statusText.textContent = e.message; save.textContent = 'Try again';
+  } finally { busy(false); }
+};
+if (window.Pebble && Pebble.sendMessage) {
+  const waiting = setTimeout(() => {statusText.textContent = 'Start Classico on the watch, then reopen settings.';},8000);
+  let loading = false;
+  Pebble.addEventListener('ready', async event => {
+    if (event.target !== 'pkjs' || loading) return;
+    loading = true;
+    clearTimeout(waiting);
+    try {
+      const reply = await message({type:'read'});
+      platform = ['emery','flint'].includes(reply.platform) ? reply.platform : 'gabbro';
+      populate(reply.settings);
+      busy(false); statusText.textContent = '';
+    } catch (e) { statusText.textContent = 'Reopen settings with Classico running.'; }
+  });
+} else {
+  // The generated HTML also works locally as a preview without a connected watch.
+  populate({}); busy(false); save.hidden = true; statusText.textContent = 'Preview only';
+}
+</script>
+</body>
+</html>

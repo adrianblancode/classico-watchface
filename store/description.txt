@@ -1,0 +1,7 @@
+Classico brings the look of a vintage LCD watch to Pebble. Big seven-segment digits put the time front and center, with the weekday, date and battery tucked above. When Timeline Quick View slides in, the time moves up and stays full size.
+
+Keep the button labels and Water Resist badge for the classic look, or strip things back to just the time and date. Choose 12- or 24-hour time, set the leading zero and preview your changes on your phone.
+
+Round 2 and Time 2 offer eight color presets, custom colors and optional faint LCD segments. Round 2 also has four display sizes. On 2 Duo, Classico stays crisp in black and white.
+
+Classico works offline after setup. The Water Resist badge is decorative.

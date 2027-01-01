@@ -1,0 +1,37 @@
+{
+  "name": "classico-watchface",
+  "version": "1.0.0",
+  "author": "Adrian Blanco",
+  "private": true,
+  "keywords": ["pebble-app", "watchface"],
+  "pebble": {
+    "displayName": "Classico",
+    "uuid": "14101f56-6c26-4d8a-8c6f-2677a57ccbcd",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": ["gabbro", "emery", "flint"],
+    "watchapp": { "watchface": true },
+    "capabilities": ["configurable"],
+    "configPage": "build/settings.html",
+    "messageKeys": ["Logo", "Format", "HideWR", "HideButtons", "HideBattery", "HideIndicator", "Large", "Segments", "HideLeadingZero",
+                    "CaseColor", "PrintColor", "TrimColor", "LcdColor", "DigitColor"],
+    "resources": {
+      "media": [
+        {
+          "name": "CLASSICO",
+          "type": "bitmap",
+          "file": "classico.png",
+          "memoryFormat": "2BitPalette",
+          "targetPlatforms": ["gabbro", "emery"]
+        },
+        {
+          "name": "CLASSICO",
+          "type": "bitmap",
+          "file": "classico.png",
+          "memoryFormat": "1Bit",
+          "targetPlatforms": ["flint"]
+        }
+      ]
+    }
+  }
+}

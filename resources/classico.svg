@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="220" height="834" viewBox="0 0 220 834" shape-rendering="crispEdges">
+  <rect width="220" height="834" fill="white"/>
+  <rect width="220" height="80" fill="black"/>
+
+  <!-- Printed legends. The two 220 x 40 strips start at (20, 14) and (20, 206). -->
+  <g fill="white">
+    <g id="casio" transform="translate(62 2) scale(1.04348 1)" fill-rule="evenodd" shape-rendering="geometricPrecision">
+      <path d="M19.5 6H14.6Q14.6 3.8 12 3.8H8Q5 3.8 5 7V9Q5 12.2 8 12.2H12Q14.6 12.2 14.6 10H19.5Q19.5 16 13 16H7Q0 16 0 9V7Q0 0 7 0H13Q19.5 0 19.5 6Z"/>
+      <path transform="translate(21 0)" d="M0 16L7 0H14L21 16H15.7L14.5 13H6.5L5.3 16ZM8 9.5H13L10.5 3Z"/>
+      <path transform="translate(43.5 0)" d="M19 5H14Q14 3.5 12 3.5H7Q5 3.5 5 4.7Q5 6 7 6H13Q19.5 6 19.5 11Q19.5 16 13 16H6Q0 16 0 10.7H5Q5 12.5 7 12.5H12Q14.5 12.5 14.5 11Q14.5 9.6 12 9.6H6Q0 9.6 0 4.8Q0 0 6 0H13Q19 0 19 5Z"/>
+      <!-- Five whole columns of white and two clear columns on either side. -->
+      <path d="M65.167 0H69.958V16H65.167Z"/>
+      <path transform="translate(72 0)" d="M7 0H14Q21 0 21 7V9Q21 16 14 16H7Q0 16 0 9V7Q0 0 7 0ZM8 4Q5 4 5 7V9Q5 12 8 12H13Q16 12 16 9V7Q16 4 13 4Z"/>
+    </g>
+    <path d="M21 22H199V23H21Z"/>
+    <path d="M21 56H80V57H21ZM140 56H199V57H140Z"/>
+    <!-- Straight shoulders and clipped lower corners. Only the two logos
+         use antialiasing. The surrounding legends stay on the pixel grid. -->
+    <g shape-rendering="geometricPrecision">
+      <path fill="none" stroke="white" stroke-width="1.5"
+            d="M84 55.75H136Q137.25 55.75 137.25 57V67L130.25 74.25H89.75L82.75 67V57Q82.75 55.75 84 55.75Z"/>
+      <g transform="translate(91 59.5) scale(.825 .846)" fill-rule="evenodd">
+        <path d="M0 0H4.2L7 9.2 10.5 0H14.8L18 9.2 21.1 0H25.4L21 13H15L12.5 5.5 9.6 13H4Z"/>
+        <path d="M28.5 0H41.5Q47.1 0 45.7 5.2Q45 8.4 41.3 9.5L43.4 13H38.5L36.6 9.8H30.3L29.4 13H24.9ZM31.9 3.5L31 6.5H39Q41.3 6.5 41.4 4.7Q41.5 3.5 39.9 3.5Z"/>
+      </g>
+    </g>
+  </g>
+  <!-- One-pixel strokes and seven-pixel caps for all five legends. -->
+  <defs>
+    <!-- The middle of the seven rows is the tip. Mirror for BACK. -->
+    <path id="arrow" d="M0 0H1V1H3V2H4V3H6V4H4V5H3V6H1V7H0Z"/>
+    <path id="small-w" d="M0 0H1V5H2V4H3V2H4V4H5V5H6V0H7V6H6V7H5V6H4V5H3V6H2V7H1V6H0Z"/>
+    <path id="small-a" fill-rule="evenodd" d="M0 7V1H1V0H5V1H6V7H5V4H1V7ZM1 1V3H5V1Z"/>
+    <path id="small-p" fill-rule="evenodd" d="M0 0H5V1H6V3H5V4H1V7H0ZM1 1V3H5V1Z"/>
+  </defs>
+  <g fill="white" fill-rule="evenodd">
+    <g transform="translate(31 28)">
+      <use xlink:href="#arrow" transform="translate(-4 0) scale(-1 1)"/>
+      <use xlink:href="#small-p"/>
+      <path d="M5 4H6V6H5V7H1V6H5Z"/>
+      <use xlink:href="#small-a" x="8"/>
+      <path d="M17 0H21V1H22V2H21V1H17V6H21V5H22V6H21V7H17V6H16V1H17Z"/>
+      <path d="M24 0H25V3H26L29 0H30L26.5 3.5 30 7H29L26 4H25V7H24Z"/>
+    </g>
+    <g transform="translate(175 28)">
+      <use xlink:href="#arrow" x="18"/>
+      <path d="M0 0H1V6H5V0H6V6H5V7H1V6H0Z"/>
+      <use xlink:href="#small-p" x="8"/>
+    </g>
+    <g transform="translate(158 45)">
+      <use xlink:href="#arrow" x="35"/>
+      <path d="M0 0H5V1H6V6H5V7H0ZM1 1V6H5V1ZM9 0H13V1H14V6H13V7H9V6H8V1H9ZM9 1V6H13V1Z"/>
+      <use xlink:href="#small-w" x="16"/>
+      <path d="M25 0H26L30 5V0H31V7H30L26 2V7H25Z"/>
+    </g>
+    <g transform="translate(40 62)">
+      <use xlink:href="#small-w"/>
+      <use xlink:href="#small-a" x="9"/>
+      <path id="small-t" d="M17 0H22V1H20V7H19V1H17Z"/>
+      <path id="small-e" d="M25 0H30V1H26V3H29V4H26V6H30V7H25Z"/>
+      <path id="small-r" d="M32 0H37V1H38V4H35L38 7H36L33 4V7H32ZM33 1V3H37V1Z"/>
+    </g>
+    <g transform="translate(144 62)">
+      <use xlink:href="#small-r" x="-32"/>
+      <use xlink:href="#small-e" x="-17"/>
+      <path id="small-s" d="M16 0H20V1H16V3H20V4H21V6H20V7H15V6H20V4H16V3H15V1H16Z"/>
+      <rect x="23" width="1" height="7"/>
+      <use xlink:href="#small-s" x="11"/>
+      <use xlink:href="#small-t" x="16"/>
+    </g>
+  </g>
+
+  <!-- Time digits, 44 x 66 cells. Offset 45 degree cuts by half a pixel so
+       reflected segments always land on the same side of each pixel center. -->
+  <defs>
+    <path id="a" d="M3.5 0H38.5L29.5 9H12.5Z"/>
+    <path id="f" d="M0 4.5L2.5 2 10 9.5V25.5L5.5 30H4.5L0 25.5Z"/>
+    <use id="b" xlink:href="#f" transform="translate(42 0) scale(-1 1)"/>
+    <use id="c" xlink:href="#f" transform="translate(42 66) scale(-1 -1)"/>
+    <use id="d" xlink:href="#a" transform="translate(0 66) scale(1 -1)"/>
+    <use id="e" xlink:href="#f" transform="translate(0 66) scale(1 -1)"/>
+    <path id="g" d="M6.5 33L11.5 28H30.5L35.5 33 30.5 38H11.5Z"/>
+    <g id="one"><use xlink:href="#b"/><use xlink:href="#c"/></g>
+    <g id="zero"><use xlink:href="#one"/><use xlink:href="#a"/><use xlink:href="#d"/><use xlink:href="#e"/><use xlink:href="#f"/></g>
+    <g id="two"><use xlink:href="#a"/><use xlink:href="#b"/><use xlink:href="#g"/><use xlink:href="#e"/><use xlink:href="#d"/></g>
+    <g id="three"><use xlink:href="#one"/><use xlink:href="#a"/><use xlink:href="#d"/><use xlink:href="#g"/></g>
+    <g id="four"><use xlink:href="#one"/><use xlink:href="#f"/><use xlink:href="#g"/></g>
+    <g id="five"><use xlink:href="#a"/><use xlink:href="#f"/><use xlink:href="#g"/><use xlink:href="#c"/><use xlink:href="#d"/></g>
+    <g id="six"><use xlink:href="#five"/><use xlink:href="#e"/></g>
+    <g id="seven"><use xlink:href="#one"/><use xlink:href="#a"/></g>
+    <g id="eight"><use xlink:href="#zero"/><use xlink:href="#g"/></g>
+    <g id="nine"><use xlink:href="#three"/><use xlink:href="#f"/></g>
+  </defs>
+  <g transform="translate(0 80)">
+    <use xlink:href="#zero"/><use xlink:href="#one" x="44"/><use xlink:href="#two" x="88"/>
+    <use xlink:href="#three" x="132"/><use xlink:href="#four" x="176"/>
+    <use xlink:href="#five" y="66"/><use xlink:href="#six" x="44" y="66"/><use xlink:href="#seven" x="88" y="66"/>
+    <use xlink:href="#eight" x="132" y="66"/><use xlink:href="#nine" x="176" y="66"/>
+  </g>
+
+  <!-- The 14 x 21 calendar glyphs share three-pixel segments. -->
+  <defs>
+    <path id="top" d="M1.5 0H12.5L9.5 3H4.5Z"/>
+    <path id="left" d="M0 1.5L3 4.5V8.5L1.5 10 0 8.5Z"/>
+    <use id="right" xlink:href="#left" transform="translate(14 0) scale(-1 1)"/>
+    <use id="lowerLeft" xlink:href="#left" transform="translate(0 21) scale(1 -1)"/>
+    <use id="lowerRight" xlink:href="#left" transform="translate(14 21) scale(-1 -1)"/>
+    <use id="bottom" xlink:href="#top" transform="translate(0 21) scale(1 -1)"/>
+    <path id="mid" d="M2 10.5L3.5 9H10.5L12 10.5 10.5 12H3.5Z"/>
+    <g id="L"><use xlink:href="#left"/><use xlink:href="#lowerLeft"/></g>
+    <g id="I"><use xlink:href="#right"/><use xlink:href="#lowerRight"/></g>
+    <g id="O"><use xlink:href="#L"/><use xlink:href="#I"/><use xlink:href="#top"/><use xlink:href="#bottom"/></g>
+    <g id="F"><use xlink:href="#L"/><use xlink:href="#top"/><use xlink:href="#mid"/></g>
+    <g id="E"><use xlink:href="#F"/><use xlink:href="#bottom"/></g>
+    <!-- Where there is no horizontal segment, extend the stems to cap height. -->
+    <path id="upperPair" d="M0 0H3V8.5L1.5 10 0 8.5ZM11 0H14V8.5L12.5 10 11 8.5Z"/>
+    <use id="lowerPair" xlink:href="#upperPair" transform="translate(0 21) scale(1 -1)"/>
+    <g id="U"><use xlink:href="#upperPair"/><use xlink:href="#lowerLeft"/><use xlink:href="#lowerRight"/><use xlink:href="#bottom"/></g>
+    <g id="H"><use xlink:href="#upperPair"/><use xlink:href="#lowerPair"/><use xlink:href="#mid"/></g>
+    <g id="A"><use xlink:href="#left"/><use xlink:href="#right"/><use xlink:href="#top"/><use xlink:href="#mid"/><use xlink:href="#lowerPair"/></g>
+    <g id="R"><use xlink:href="#F"/><use xlink:href="#right"/><path d="M4 13H8L14 19V21H12Z"/></g>
+    <!-- Match the other weekdays' segmented, three-pixel stems. -->
+    <path id="T" d="M.5 0H14.5L11.5 3H3.5ZM6 4H9V8.5L7.5 10 6 8.5ZM6 12.5L7.5 11 9 12.5V21H6Z"/>
+    <g id="M"><use xlink:href="#upperPair"/><use xlink:href="#lowerPair"/><path d="M4 0L7 7 10 0V7L8 12H6L4 7Z"/></g>
+    <use id="W" xlink:href="#M" transform="translate(0 21) scale(1 -1)"/>
+    <g id="N"><use xlink:href="#upperPair"/><use xlink:href="#lowerPair"/><path d="M4 1L10 13V20L4 8Z"/></g>
+    <g id="D"><use xlink:href="#L"/><path d="M1.5 0H10L14 4V8.5L12.5 10 11 8.5V5L9 3H4.5ZM1.5 21H10L14 17V12.5L12.5 11 11 12.5V16L9 18H4.5Z"/></g>
+    <g id="S"><use xlink:href="#top"/><use xlink:href="#left"/><use xlink:href="#mid"/><use xlink:href="#lowerRight"/><use xlink:href="#bottom"/></g>
+  </defs>
+  <!-- Calendar numbers, 20 x 26 cells. -->
+  <g id="dates" transform="translate(0 212)">
+    <use xlink:href="#O"/><use xlink:href="#I" x="20"/>
+    <g transform="translate(40 0)"><use xlink:href="#top"/><use xlink:href="#right"/><use xlink:href="#mid"/><use xlink:href="#lowerLeft"/><use xlink:href="#bottom"/></g>
+    <g transform="translate(60 0)"><use xlink:href="#top"/><use xlink:href="#I"/><use xlink:href="#mid"/><use xlink:href="#bottom"/></g>
+    <g transform="translate(80 0)"><use xlink:href="#left"/><use xlink:href="#I"/><use xlink:href="#mid"/></g>
+    <use xlink:href="#S" x="100"/>
+    <g transform="translate(120 0)"><use xlink:href="#S"/><use xlink:href="#lowerLeft"/></g>
+    <g transform="translate(140 0)"><use xlink:href="#top"/><use xlink:href="#I"/></g>
+    <g transform="translate(160 0)"><use xlink:href="#O"/><use xlink:href="#mid"/></g>
+    <g transform="translate(180 0)"><use xlink:href="#S"/><use xlink:href="#right"/></g>
+  </g>
+  <!-- Weekdays, Sunday first. Three columns of 60 x 26 cells. -->
+  <g id="weekdays" transform="translate(0 238)">
+    <g><use xlink:href="#S"/><use xlink:href="#U" x="17"/><use xlink:href="#N" x="34"/></g>
+    <g transform="translate(60 0)"><use xlink:href="#M"/><use xlink:href="#O" x="17"/><use xlink:href="#N" x="34"/></g>
+    <g transform="translate(120 0)"><use xlink:href="#T"/><use xlink:href="#U" x="17"/><use xlink:href="#E" x="34"/></g>
+    <g transform="translate(0 26)"><use xlink:href="#W"/><use xlink:href="#E" x="17"/><use xlink:href="#D" x="34"/></g>
+    <g transform="translate(60 26)"><use xlink:href="#T"/><use xlink:href="#H" x="17"/><use xlink:href="#U" x="34"/></g>
+    <g transform="translate(131 26)"><use xlink:href="#F"/><use xlink:href="#R" x="17"/><path d="M34 1L37 0V8.5L35.5 10 34 8.5ZM34 12.5L35.5 11 37 12.5V20L34 21Z"/></g>
+    <g transform="translate(0 52)"><use xlink:href="#S"/><use xlink:href="#A" x="17"/><use xlink:href="#T" x="33"/></g>
+  </g>
+  <!-- Alternate wordmark in the unused space after SAT. -->
+  <g id="pebble" transform="translate(60 290)">
+    <rect width="100" height="24" fill="black"/>
+    <g transform="translate(6 0)" fill="none" stroke="white" stroke-width="3.1"
+       stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision">
+      <circle cx="7" cy="12" r="5.6"/>
+      <path d="M1.4 12V21.8"/>
+      <path id="pebble-e" transform="translate(16 0)"
+            d="M2 12H12.6A5.6 5.6 0 1 0 10.9 16.1"/>
+      <g id="pebble-b" transform="translate(32 0)">
+        <circle cx="7" cy="12" r="5.6"/>
+        <path d="M1.4 12V2"/>
+      </g>
+      <use xlink:href="#pebble-b" x="16"/>
+      <path d="M66 2V16Q66 17.6 68 17.6"/>
+      <use xlink:href="#pebble-e" x="57"/>
+    </g>
+  </g>
+  <!-- 24H / AM / PM, aligned to the left of the display. -->
+  <g transform="translate(180 238)" fill="black" fill-rule="evenodd">
+    <!-- 24 x 10, redrawn at 125% with single-pixel strokes on the calendar baseline. -->
+    <path transform="translate(0 4)" stroke="none" fill="black" fill-rule="evenodd"
+          d="M0 4V1H1V0H5V1H6V4.5L1.5 9H6V10H0V9L5 4V1H1V4Z
+             M12 0H13V6H14V7H13V10H12V7H8V5H9V4H10V2H11V1H12ZM9 6H12V2H11V4H10V5H9Z
+             M16 0H17V4H23V0H24V10H23V5H17V10H16Z"/>
+    <!-- AM/PM use the same ten rows and one-pixel stems as 24H. -->
+    <path d="M0 40V33H1V31H2V30H5V31H6V33H7V40H6V36H1V40ZM1 35H6V33H5V31H2V33H1Z
+             M0 66V56H6V57H7V61H6V62H1V66ZM1 61H6V57H1Z"/>
+    <path id="meridiem" d="M9 30H10V40H9ZM17 30H18V40H17Z
+      M10 31H11V32H10ZM11 32H12V34H11ZM12 34H13V36H12ZM13 36H14V37H13Z
+      M14 34H15V36H14ZM15 32H16V34H15ZM16 31H17V32H16Z"/>
+    <use xlink:href="#meridiem" y="26"/>
+  </g>
+  <!-- Rasterize the original outlines directly into smaller integer cells. -->
+  <defs>
+    <g id="clock">
+      <use xlink:href="#zero"/><use xlink:href="#one" x="42"/><use xlink:href="#two" x="84"/>
+      <use xlink:href="#three" x="126"/><use xlink:href="#four" x="168"/>
+      <use xlink:href="#five" y="66"/><use xlink:href="#six" x="42" y="66"/><use xlink:href="#seven" x="84" y="66"/>
+      <use xlink:href="#eight" x="126" y="66"/><use xlink:href="#nine" x="168" y="66"/>
+    </g>
+  </defs>
+  <use xlink:href="#clock" transform="translate(0 316) scale(.857143 .848485)"/>
+  <!-- Round 2 Medium (37 x 58) and Large (39 x 61). -->
+  <use xlink:href="#clock" transform="translate(0 718) scale(.88095238 .87878788)"/>
+  <use xlink:href="#clock" transform="translate(0 596) scale(.92857143 .92424242)"/>
+  <use xlink:href="#clock" transform="translate(0 428) scale(.571429 .606061)"/>
+  <use xlink:href="#dates" transform="translate(0 508) scale(.7 .666667) translate(0 -212)"/>
+  <use xlink:href="#weekdays" transform="translate(0 526) scale(.7 .666667) translate(0 -238)"/>
+  <!-- Dithered eights occupy spare cells. White cuts out pixels after the
+       outlines are scaled so the pattern always lands on whole pixels. -->
+  <defs>
+    <pattern id="quarter" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="white" fill-rule="evenodd"
+            d="M0 0H4V4H0ZM1 0H2V1H1ZM3 1H4V2H3ZM0 2H1V3H0ZM2 3H3V4H2Z"/>
+    </pattern>
+  </defs>
+  <use xlink:href="#eight" transform="translate(180 372) scale(.857143 .848485)"/>
+  <use xlink:href="#eight" transform="translate(140 512) scale(.88095238 .87878788)"/>
+  <use xlink:href="#eight" transform="translate(132 428) scale(.92857143 .92424242)"/>
+  <use xlink:href="#eight" x="176" y="428"/>
+  <g fill="url(#quarter)">
+    <rect x="180" y="372" width="36" height="56"/>
+    <rect x="140" y="512" width="37" height="58"/>
+    <rect x="132" y="428" width="39" height="61"/>
+    <rect x="176" y="428" width="42" height="66"/>
+  </g>
+  <!-- Duo: retain the original one-pixel strokes on a smaller eight-row grid. -->
+  <g transform="translate(180 508)" fill-rule="evenodd">
+    <path d="M0 3V1H1V0H4V1H5V3.5L1.5 7H5V8H0V7L4 3V1H1V3Z
+             M9 0H10V5H11V6H10V8H9V6H6V4H7V2H8V1H9ZM7 5H9V2H8V4H7Z
+             M13 0H14V3H18V0H19V8H18V4H14V8H13Z"/>
+    <path d="M0 18V12H1V11H2V10H4V11H5V12H6V18H5V15H1V18ZM1 14H5V12H4V11H2V12H1Z
+             M0 28V20H5V21H6V24H5V25H1V28ZM1 24H5V21H1Z"/>
+    <path id="duo-m" d="M8 10H9V18H8ZM14 10H15V18H14ZM9 11H10V12H9Z
+             M10 12H11V14H10ZM11 14H12V15H11ZM12 12H13V14H12ZM13 11H14V12H13Z"/>
+    <use xlink:href="#duo-m" y="10"/>
+  </g>
+  <rect y="576" width="220" height="20" fill="black"/>
+  <g fill="white">
+    <use xlink:href="#casio" transform="translate(0 578) scale(.7) translate(-60 0)"/>
+    <!-- The 1-bit Duo needs whole pixels for the counters and two-pixel stems. -->
+    <g id="duo-pebble" transform="translate(75 577)">
+      <path id="duo-bowl" fill-rule="evenodd"
+            d="M3 3H7V4H9V6H10V10H9V12H7V13H3V12H1V10H0V6H1V4H3Z
+               M3 5H7V6H8V10H7V11H3V10H2V6H3Z"/>
+      <path d="M0 8H2V16H0Z"/>
+      <path id="duo-e" transform="translate(12 0)" fill-rule="evenodd"
+            d="M3 3H7V4H9V6H10V9H2V10H3V11H7V10H9V12H7V13H3V12H1V10H0V6H1V4H3Z
+               M3 5H7V6H8V7H2V6H3Z"/>
+      <g id="duo-b" transform="translate(24 0)">
+        <use xlink:href="#duo-bowl"/>
+        <path d="M0 0H2V8H0Z"/>
+      </g>
+      <use xlink:href="#duo-b" x="12"/>
+      <path d="M48 0H50V11H52V13H49V12H48Z"/>
+      <use xlink:href="#duo-e" x="42"/>
+    </g>
+  </g>
+</svg>

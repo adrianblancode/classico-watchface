@@ -1,0 +1,38 @@
+{
+  "gabbro": {
+    "width":260, "height":260, "logoY":14, "ruleX":41, "ruleY":38, "buttonsY":45, "downY":208, "wrY":220,
+    "frameX":30, "frameY":65, "radius":22, "stroke":3,
+    "digitRow":316, "inactiveX":180, "inactiveY":372, "digitW":36, "digitH":56, "digitY":123, "left":46, "second":86,
+    "dot":8, "dotY":138, "dotGap":18, "dateBaseline":107, "indicatorBaseline":112, "barsY":81, "barsH":11
+  },
+  "medium": {
+    "width":260, "height":260, "logoY":14, "ruleX":41, "ruleY":38, "buttonsY":45, "downY":208, "wrY":220,
+    "frameX":27, "frameY":63, "radius":22, "stroke":3,
+    "digitRow":718, "inactiveX":140, "inactiveY":512, "digitW":37, "digitH":58, "digitY":123, "left":43, "second":85,
+    "dot":8, "dotY":139, "dotGap":18, "dateBaseline":106, "indicatorBaseline":111, "barsY":79, "barsH":11
+  },
+  "large": {
+    "width":260, "height":260, "logoY":14, "ruleX":41, "ruleY":37, "buttonsY":44, "downY":209, "wrY":220,
+    "frameX":23, "frameY":60, "radius":23, "stroke":3,
+    "digitRow":596, "inactiveX":132, "inactiveY":428, "digitW":39, "digitH":61, "digitY":122, "left":39, "second":83,
+    "dot":8, "dotY":139, "dotGap":19, "dateBaseline":104, "indicatorBaseline":110, "barsY":77, "barsH":12
+  },
+  "xlarge": {
+    "width":260, "height":260, "logoY":14, "ruleX":41, "ruleY":36, "buttonsY":42, "downY":211, "wrY":220,
+    "frameX":16, "frameY":56, "radius":24, "stroke":3,
+    "digitRow":80, "inactiveX":176, "inactiveY":428, "digitW":42, "digitH":66, "digitY":121, "left":32, "second":79,
+    "dot":9, "dotY":139, "dotGap":21, "dateBaseline":102, "indicatorBaseline":108, "barsY":74, "barsH":13
+  },
+  "emery": {
+    "width":200, "height":228, "logoY":7, "ruleX":10, "ruleY":29, "buttonsY":35, "downY":186, "wrY":196,
+    "frameX":4, "frameY":49, "radius":19, "stroke":3,
+    "digitRow":316, "inactiveX":180, "inactiveY":372, "digitW":36, "digitH":56, "digitY":107, "left":16, "second":56,
+    "dot":8, "dotY":122, "dotGap":18, "dateBaseline":97, "indicatorBaseline":97, "barsY":64, "barsH":11
+  },
+  "flint": {
+    "width":144, "height":168, "logoY":0, "ruleX":5, "ruleY":18, "buttonsY":22, "downY":137, "wrY":146,
+    "frameX":4, "frameY":33, "radius":13, "stroke":2,
+    "digitRow":428, "inactiveX":0, "inactiveY":0, "digitW":24, "digitH":40, "digitY":84, "left":15, "second":42,
+    "dot":5, "dotY":95, "dotGap":13, "dateBaseline":76, "indicatorBaseline":76, "barsY":44, "barsH":9
+  }
+}
